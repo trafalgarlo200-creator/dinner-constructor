@@ -24,7 +24,11 @@ public class Main {
                     generateDishCombo();
                     break;
                 case "3":
+                    System.out.println("Приложение завершило работу.");
                     return;
+                default:
+                    System.out.println("Неизвестная команда.");
+                    break;
             }
         }
     }
@@ -46,6 +50,10 @@ public class Main {
     }
 
     private static void generateDishCombo() {
+        if (dc.dinnersByType.isEmpty()) {
+            System.out.println("Список блюд пуст, сначала добавьте блюда.");
+            return;
+        }
         System.out.println("Начинаем конструировать обед...");
 
         System.out.println("Введите количество наборов, которые нужно сгенерировать:");

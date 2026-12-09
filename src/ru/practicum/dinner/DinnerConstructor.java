@@ -11,16 +11,11 @@ public class DinnerConstructor {
 
     //в этом методе мы добавляем компонент в подборку
     public void addNewDish(String dishType, String dishName) {
-        ArrayList<String> dishesForType; //переменая для списка блюд
+        ArrayList<String> dishesForType = dinnersByType.computeIfAbsent(dishType, key -> new ArrayList<>());
 
-        if (dinnersByType.containsKey(dishType)) { //здесь мы должны проверить, содержит ли наше хранилище такое блюдо
-            dishesForType = dinnersByType.get(dishType);//если мы уже работали с этим типом - используем существующий список
-        } else {
-            dishesForType = new ArrayList<>();//для нового типа блюд создаём пустой список компонентов.
-            dinnersByType.put(dishType, dishesForType); //запоминаем новый список в хранилище
+        if (!dishesForType.contains(dishName)) {
+            dishesForType.add(dishName);
         }
-
-        dishesForType.add(dishName); //независимо от того, новый это список или существующий - добавим в него конкретное блюдо
     }
 
     //метод для генерирования вариантов комбинации блюд
@@ -42,7 +37,7 @@ public class DinnerConstructor {
     //метод для генерирования одной комбинации блюд
     private ArrayList<String> generateCombo(ArrayList<String> dishTypes) {
         ArrayList<String> selectedDishes = new ArrayList<>();
-        for (String dishType: dishTypes) {
+        for (String dishType : dishTypes) {
             ArrayList<String> availableDishes = dinnersByType.get(dishType); //достаём из хранилища варианты блюд по типу
             String selectedDish = getRandomDish(availableDishes); //полцчим произвольное блюдо
             selectedDishes.add(selectedDish); //добавим блюдо в подборку комбинацию
